@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog - Materialize CSS</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    nav { background-color: #4682B4; }
+    .page-header {
+      background: linear-gradient(135deg, #2c5f8a, #4682B4);
+      color: white; padding: 50px 0; text-align: center;
+    }
+    .footer-info { background: #4682B4; color: white; padding: 12px; text-align: center; font-weight: bold; }
+    .badge-cat {
+      display: inline-block; padding: 3px 10px; border-radius: 12px;
+      background-color: #4682B4; color: white; font-size: 12px; margin-bottom: 8px;
+    }
+    .main-link { color: #4682B4 !important; }
+    .sidebar-card { background-color: #d0e4f5 !important; }
+    .collection a { color: #4682B4 !important; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-wrapper container">
+      <a href="index.html" class="brand-logo"><i class="material-icons">web</i> MiLaNeLLo</a>
+      <ul class="right hide-on-med-and-down">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portofolio.html">Portofolio</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <h3>Blog</h3>
+    <p>Catatan belajar dan artikel seputar teknologi web</p>
+  </div>
+
+  <div class="container" style="margin-top:35px; margin-bottom:40px;">
+    <div class="row">
+      <div class="col s12 m8">
+
+        <div class="card">
+          <div class="card-content">
+            <span class="badge-cat">Tutorial</span>
+            <span class="card-title"><b>Mengenal Materialize CSS Framework</b></span>
+            <p class="grey-text" style="font-size:13px;"><i class="material-icons tiny">calendar_today</i> 1 Juni 2024 &nbsp;|&nbsp; <i class="material-icons tiny">person</i> Michelle Milanello</p>
+            <p>Materialize CSS adalah framework CSS modern berdasarkan Material Design dari Google yang memudahkan pembuatan website menarik dan responsif dengan cepat...</p>
+          </div>
+          <div class="card-action"><a href="#" class="main-link">Baca Selengkapnya →</a></div>
+        </div>
+
+        <div class="card">
+          <div class="card-content">
+            <span class="badge-cat">Tips</span>
+            <span class="card-title"><b>Grid System di Materialize CSS</b></span>
+            <p class="grey-text" style="font-size:13px;"><i class="material-icons tiny">calendar_today</i> 10 Juni 2024 &nbsp;|&nbsp; <i class="material-icons tiny">person</i> Michelle Milanello</p>
+            <p>Salah satu fitur paling powerful dari Materialize CSS adalah sistem grid 12 kolom. Dengan class seperti <code>col s12 m6 l4</code>, kita bisa mengatur layout untuk berbagai ukuran layar...</p>
+          </div>
+          <div class="card-action"><a href="#" class="main-link">Baca Selengkapnya →</a></div>
+        </div>
+
+        <div class="card">
+          <div class="card-content">
+            <span class="badge-cat">Belajar</span>
+            <span class="card-title"><b>Komponen Penting dalam Materialize CSS</b></span>
+            <p class="grey-text" style="font-size:13px;"><i class="material-icons tiny">calendar_today</i> 20 Juni 2024 &nbsp;|&nbsp; <i class="material-icons tiny">person</i> Michelle Milanello</p>
+            <p>Materialize menyediakan banyak komponen siap pakai seperti Navbar, Card, Modal, Toast, Carousel, dan lain-lain. Cukup tambahkan class yang sesuai dan panggil fungsi JavaScript-nya...</p>
+          </div>
+          <div class="card-action"><a href="#" class="main-link">Baca Selengkapnya →</a></div>
+        </div>
+
+      </div>
+
+      <div class="col s12 m4">
+        <div class="card">
+          <div class="card-content">
+            <span class="card-title" style="color:#4682B4;"><b>Kategori</b></span>
+            <ul class="collection">
+              <li class="collection-item"><a href="#" class="main-link">Tutorial <span class="badge" style="background:#4682B4;color:white;">3</span></a></li>
+              <li class="collection-item"><a href="#" class="main-link">Tips <span class="badge" style="background:#4682B4;color:white;">5</span></a></li>
+              <li class="collection-item"><a href="#" class="main-link">Belajar <span class="badge" style="background:#4682B4;color:white;">4</span></a></li>
+              <li class="collection-item"><a href="#" class="main-link">Review <span class="badge" style="background:#4682B4;color:white;">2</span></a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="background-color:#d0e4f5;">
+          <div class="card-content center-align">
+            <i class="material-icons large" style="color:#4682B4;">rss_feed</i>
+            <p><b>Blog ini berisi catatan belajar seputar web development oleh Michelle Milanello (NIM: 253307029).</b></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-info">Nama: Michelle Milanello &nbsp;|&nbsp; NIM: 253307029</div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>

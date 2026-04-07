@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Div dan Span</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; }
+        #header { background-color: #4a90d9; color: white; padding: 15px 20px; }
+        #main { display: flex; }
+        #link { background-color: #f0f0f0; width: 180px; min-height: 300px; padding: 15px; }
+        #link ul { list-style: none; padding: 0; margin: 0; }
+        #link ul li { margin-bottom: 8px; }
+        #link ul li a { text-decoration: none; color: #333; }
+        #content { flex: 1; padding: 20px; }
+        #footer { background-color: #333; color: white; text-align: center; padding: 10px; }
+    </style>
+</head>
+<body>
+
+<div id="header">
+    <h1>Judul/Header Website</h1>
+</div>
+
+<div id="main">
+    <div id="link">
+        <ul>
+            <li><a href="#">London</a></li>
+            <li><a href="#">Paris</a></li>
+            <li><a href="#">Tokyo</a></li>
+        </ul>
+    </div>
+
+    <div id="content">
+        <p>Tag HTML &lt;map&gt; mendefinisikan peta gambar. Peta gambar adalah gambar dengan area yang dapat diklik.</p>
+
+        <img src="gambar/workplace.jpg" alt="Workplace" usemap="#petagambar">
+
+        <map name="petagambar">
+            <area shape="rect" coords="34,44,270,350" alt="Computer" href="https://en.wikipedia.org/wiki/Computer">
+            <area shape="rect" coords="290,172,333,250" alt="Phone" href="https://en.wikipedia.org/wiki/Telephone">
+            <area shape="circle" coords="337,300,44" alt="Coffee" href="https://en.wikipedia.org/wiki/Coffee">
+        </map>
+
+        <p>Klik pada area gambar di atas untuk menuju halaman Wikipedia yang sesuai.
+        Area "Computer" berbentuk persegi panjang di kiri gambar, area "Phone" berbentuk persegi panjang di kanan,
+        dan area "Coffee" berbentuk lingkaran di bagian bawah kanan.</p>
+    </div>
+</div>
+
+<div id="footer">
+    <p><em>copyright@BudiSantoso_20230012023</em></p>
+</div>
+
+</body>
+</html>

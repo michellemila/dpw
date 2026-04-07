@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio - Materialize CSS</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    nav { background-color: #4682B4; }
+    .page-header {
+      background: linear-gradient(135deg, #2c5f8a, #4682B4);
+      color: white; padding: 50px 0; text-align: center;
+    }
+    .footer-info { background: #4682B4; color: white; padding: 12px; text-align: center; font-weight: bold; }
+    .chip { background-color: #4682B4 !important; color: white !important; font-weight: bold; cursor: pointer; }
+    .card-img-box {
+      height: 160px; display: flex; align-items: center; justify-content: center;
+      background-color: #d0e4f5;
+    }
+    .card-img-box i { color: #4682B4; font-size: 64px; }
+    .main-link { color: #4682B4 !important; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-wrapper container">
+      <a href="index.html" class="brand-logo"><i class="material-icons">web</i> MiLaNeLLo</a>
+      <ul class="right hide-on-med-and-down">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portofolio.html">Portofolio</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <h3>Portofolio Saya</h3>
+    <p>Kumpulan proyek yang pernah saya kerjakan</p>
+  </div>
+
+  <div class="container" style="margin-top:25px; text-align:center;">
+    <div class="chip">Semua</div>
+    <div class="chip">Web</div>
+    <div class="chip">Mobile</div>
+    <div class="chip">Design</div>
+  </div>
+
+  <div class="container" style="margin-top:25px; margin-bottom:40px;">
+    <div class="row">
+      <div class="col s12 m6 l4">
+        <div class="card hoverable">
+          <div class="card-img-box"><i class="material-icons">shopping_cart</i></div>
+          <div class="card-content">
+            <span class="card-title">Toko Online</span>
+            <p>Website toko online sederhana dengan fitur keranjang belanja menggunakan HTML, CSS, dan JavaScript.</p>
+          </div>
+          <div class="card-action"><a href="#" class="main-link">Detail</a><a href="#" class="main-link">Demo</a></div>
+        </div>
+      </div>
+      <div class="col s12 m6 l4">
+        <div class="card hoverable">
+          <div class="card-img-box"><i class="material-icons">school</i></div>
+          <div class="card-content">
+            <span class="card-title">Sistem Absensi</span>
+            <p>Aplikasi absensi siswa berbasis web menggunakan PHP dan MySQL dengan fitur laporan harian.</p>
+          </div>
+          <div class="card-action"><a href="#" class="main-link">Detail</a><a href="#" class="main-link">Demo</a></div>
+        </div>
+      </div>
+      <div class="col s12 m6 l4">
+        <div class="card hoverable">
+          <div class="card-img-box"><i class="material-icons">restaurant</i></div>
+          <div class="card-content">
+            <span class="card-title">Menu Restoran</span>
+            <p>Landing page menu restoran digital yang responsif dan menarik menggunakan Materialize CSS.</p>
+          </div>
+          <div class="card-action"><a href="#" class="main-link">Detail</a><a href="#" class="main-link">Demo</a></div>
+        </div>
+      </div>
+      <div class="col s12 m6 l4">
+        <div class="card hoverable">
+          <div class="card-img-box"><i class="material-icons">bar_chart</i></div>
+          <div class="card-content">
+            <span class="card-title">Dashboard Admin</span>
+            <p>Dashboard admin dengan grafik statistik dan tabel data yang dapat difilter dan diurutkan.</p>
+          </div>
+          <div class="card-action"><a href="#" class="main-link">Detail</a><a href="#" class="main-link">Demo</a></div>
+        </div>
+      </div>
+      <div class="col s12 m6 l4">
+        <div class="card hoverable">
+          <div class="card-img-box"><i class="material-icons">phone_android</i></div>
+          <div class="card-content">
+            <span class="card-title">Aplikasi To-Do</span>
+            <p>Aplikasi manajemen tugas harian dengan fitur tambah, edit, dan hapus menggunakan LocalStorage.</p>
+          </div>
+          <div class="card-action"><a href="#" class="main-link">Detail</a><a href="#" class="main-link">Demo</a></div>
+        </div>
+      </div>
+      <div class="col s12 m6 l4">
+        <div class="card hoverable">
+          <div class="card-img-box"><i class="material-icons">photo_library</i></div>
+          <div class="card-content">
+            <span class="card-title">Galeri Foto</span>
+            <p>Website galeri foto yang responsif dengan fitur lightbox untuk melihat gambar secara penuh.</p>
+          </div>
+          <div class="card-action"><a href="#" class="main-link">Detail</a><a href="#" class="main-link">Demo</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-info">Nama: Michelle Milanello &nbsp;|&nbsp; NIM: 253307029</div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>

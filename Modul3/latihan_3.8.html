@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Pendaftaran</title>
+</head>
+<body>
+
+<h1>Form Pendaftaran</h1>
+
+<form>
+
+<label>No. Telepon:</label><br>
+<input type="text" pattern="[0-9]{4}-[0-9]{6}" placeholder="0812-123456" required>
+<br><br>
+
+<label>Email:</label><br>
+<input type="email" placeholder="nama@email.com" required>
+<br><br>
+
+<label>Tanggal Lahir:</label><br>
+<input type="date" min="1987-01-01" max="1993-01-01" required>
+<br><br>
+
+<label>Tingkat Kepentingan:</label><br>
+<input type="range" min="0" max="10">
+<br><br>
+
+<label>Tanggal:</label><br>
+<input type="date" min="2026-01-01" required>
+<br><br>
+
+<label>Jam:</label><br>
+<input type="time" min="17:00" max="21:00" required>
+<br><br>
+
+<input type="submit" value="Daftar">
+
+</form>
+
+<p><b>Kesimpulan:</b><br>
+HTML5 menyediakan berbagai validasi input seperti pola nomor telepon, format email, batas tanggal, dan waktu sehingga mempermudah pembuatan form yang terstruktur.
+</p>
+
+</body>
+</html>

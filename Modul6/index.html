@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Materialize CSS</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    nav { background-color: #4682B4; }
+    .hero {
+      background: linear-gradient(135deg, #2c5f8a, #4682B4);
+      color: white; padding: 80px 0; text-align: center;
+    }
+    .hero h1 { font-size: 3rem; font-weight: bold; }
+    .hero p { font-size: 1.2rem; opacity: 0.9; }
+    .card:hover { transform: translateY(-5px); transition: 0.3s; }
+    .footer-info { background: #4682B4; color: white; padding: 12px; text-align: center; font-weight: bold; }
+    .main-icon { color: #4682B4; }
+    .main-link { color: #4682B4 !important; }
+    .hero-btn { background-color: white !important; color: #4682B4 !important; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-wrapper container">
+      <a href="index.html" class="brand-logo"><i class="material-icons">web</i> MiLaNeLLo</a>
+      <ul class="right hide-on-med-and-down">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portofolio.html">Portofolio</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>Selamat Datang!</h1>
+    <p>Website sederhana menggunakan <strong>Materialize CSS Framework</strong></p>
+    <a href="about.html" class="btn-large waves-effect hero-btn">Pelajari Lebih Lanjut</a>
+  </div>
+
+  <div class="container" style="margin-top:40px;">
+    <h4 class="center-align" style="color:#4682B4;">Fitur Kami</h4>
+    <div class="row">
+      <div class="col s12 m4">
+        <div class="card hoverable">
+          <div class="card-content center-align">
+            <i class="material-icons large main-icon">devices</i>
+            <span class="card-title">Responsif</span>
+            <p>Tampilan menyesuaikan semua ukuran layar secara otomatis.</p>
+          </div>
+          <div class="card-action"><a href="about.html" class="main-link">Selengkapnya</a></div>
+        </div>
+      </div>
+      <div class="col s12 m4">
+        <div class="card hoverable">
+          <div class="card-content center-align">
+            <i class="material-icons large main-icon">palette</i>
+            <span class="card-title">Material Design</span>
+            <p>Desain modern mengikuti panduan Material Design Google.</p>
+          </div>
+          <div class="card-action"><a href="portofolio.html" class="main-link">Selengkapnya</a></div>
+        </div>
+      </div>
+      <div class="col s12 m4">
+        <div class="card hoverable">
+          <div class="card-content center-align">
+            <i class="material-icons large main-icon">flash_on</i>
+            <span class="card-title">Mudah Digunakan</span>
+            <p>Cukup tambahkan class CSS dan tampilan langsung berubah.</p>
+          </div>
+          <div class="card-action"><a href="blog.html" class="main-link">Selengkapnya</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-info">Nama: Michelle Milanello &nbsp;|&nbsp; NIM: 253307029</div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>
