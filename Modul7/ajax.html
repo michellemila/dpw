@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX & jQuery</title>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #dfe9f3, #ffffff);
+            color: #2c3e50;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        h3 {
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        code {
+            background: #ecf0f1;
+            padding: 3px 6px;
+            border-radius: 5px;
+        }
+
+        .example-box {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #f8fbff;
+            border: 1px solid #d6eaff;
+            text-align: center;
+        }
+
+        button {
+            margin: 5px;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #3498db, #6dd5fa);
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        #teksInfo {
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .note {
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+            margin-top: 15px;
+        }
+    </style>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>✨ AJAX & jQuery ✨</h2>
+
+    <div class="card">
+        <h3>1. Apa itu AJAX?</h3>
+        <p>
+            <strong>AJAX</strong> adalah teknik untuk mengirim dan menerima data dari server tanpa harus me-refresh halaman.
+            Dengan AJAX, website terasa lebih cepat dan interaktif.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>2. Apa itu jQuery?</h3>
+        <p>
+            <strong>jQuery</strong> adalah library JavaScript yang mempermudah manipulasi HTML, event, animasi, dan AJAX
+            dengan kode yang lebih singkat dan mudah dipahami.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>3. Cara Menggunakan jQuery</h3>
+        <p>
+            Tambahkan library jQuery menggunakan CDN:
+            <br>
+            <code>&lt;script src="jquery.min.js"&gt;&lt;/script&gt;</code>
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>4. Contoh jQuery</h3>
+
+        <div class="example-box">
+            <p id="teksInfo">Klik tombol di bawah ya 😆</p>
+
+            <button id="btnSembunyi">Sembunyikan</button>
+            <button id="btnTampil">Tampilkan</button>
+        </div>
+
+        <p class="note">✨ Contoh interaksi sederhana menggunakan jQuery</p>
+    </div>
+
+</div>
+
+<script>
+$(document).ready(function () {
+    $("#btnSembunyi").click(function () {
+        $("#teksInfo").fadeOut(500);
+    });
+
+    $("#btnTampil").click(function () {
+        $("#teksInfo").fadeIn(500);
+    });
+});
+</script>
+
+</body>
+</html>

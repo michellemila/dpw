@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Praktikum 7 - JavaScript</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- jQuery & jQuery UI -->
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #dfe9f3, #ffffff);
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 30px;
+    }
+
+    .kotak {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .kotak:hover {
+      transform: translateY(-5px);
+    }
+
+    h2 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: #3498db;
+    }
+
+    input[type="text"], input[type="password"] {
+      padding: 8px;
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #3498db;
+    }
+
+    button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #3498db, #6dd5fa);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .hasil {
+      margin-top: 10px;
+      color: #2c3e50;
+      font-weight: 500;
+    }
+
+    #jam {
+      font-size: 28px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+
+    #tanggal {
+      font-size: 14px;
+      color: #777;
+    }
+
+    nav a {
+      margin-right: 8px;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: #ecf0f1;
+      color: #2c3e50;
+      transition: 0.3s;
+    }
+
+    nav a:hover, nav a.aktif {
+      background: #3498db;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Praktikum 7 - JavaScript</h1>
+
+<!-- 1 -->
+<div class="kotak">
+  <h2>1. Program Alert</h2>
+  <button onclick="alert('Hallo!')">Tampilkan Alert</button>
+</div>
+
+<!-- 2 -->
+<div class="kotak">
+  <h2>2. Input Data</h2>
+  <button onclick="inputData()">Masukkan Nama</button>
+  <p class="hasil" id="out2"></p>
+</div>
+
+<!-- 3 -->
+<div class="kotak">
+  <h2>3. Confirm Box</h2>
+  <button onclick="konfirmasi()">Klik Ini</button>
+  <p class="hasil" id="out3"></p>
+</div>
+
+<!-- 4 -->
+<div class="kotak">
+  <h2>4. Validasi</h2>
+  <input type="text" id="nama4" placeholder="Masukkan nama">
+  <button onclick="cekNama()">Kirim</button>
+</div>
+
+<!-- 5 -->
+<div class="kotak">
+  <h2>5. Radio Box</h2>
+  <input type="radio" name="musik" value="Jazz"> Jazz<br>
+  <input type="radio" name="musik" value="Dangdut"> Dangdut<br>
+  <input type="radio" name="musik" value="Pop"> Pop<br><br>
+  <button onclick="pilihMusik()">Pilih</button>
+  <p class="hasil" id="out5"></p>
+</div>
+
+<!-- 6 -->
+<div class="kotak">
+  <h2>6. Password</h2>
+  <input type="password" id="pass1" placeholder="Password">
+  <input type="password" id="pass2" placeholder="Ulangi">
+  <button onclick="cekPassword()">Cek</button>
+  <p class="hasil" id="out6"></p>
+</div>
+
+<!-- 7 -->
+<div class="kotak">
+  <h2>7. Jam Real Time</h2>
+  <div id="jam"></div>
+  <div id="tanggal"></div>
+</div>
+
+<!-- 8 -->
+<div class="kotak">
+  <h2>8. jQuery</h2>
+  <button id="btn8">Klik Saya</button>
+  <p class="hasil" id="out8"></p>
+</div>
+
+<!-- 9 -->
+<div class="kotak">
+  <h2>9. Menu</h2>
+  <nav>
+    <a href="#" class="menu-item">Home</a>
+    <a href="#" class="menu-item">Profil</a>
+    <a href="#" class="menu-item">Kontak</a>
+  </nav>
+  <p id="out9">Pilih menu</p>
+</div>
+
+<!-- 10 -->
+<div class="kotak">
+  <h2>10. Dialog</h2>
+  <button id="btn-dialog">Buka</button>
+  <div id="dialog-box" title="Info" style="display:none">
+    <p>Ini dialog jQuery UI</p>
+  </div>
+</div>
+
+<!-- 11 -->
+<div class="kotak">
+  <h2>11. Download</h2>
+  <button id="btn-download">Mulai</button>
+  <div id="dialog-download" title="Download..." style="display:none">
+    <p id="status-download">Loading...</p>
+    <div id="progressbar"></div>
+    <p id="persen">0%</p>
+  </div>
+</div>
+
+<script>
+function inputData(){
+  let nama = prompt("Nama?");
+  if(nama) document.getElementById("out2").innerHTML="Hai "+nama;
+}
+
+function konfirmasi(){
+  let h = confirm("Yakin?");
+  document.getElementById("out3").innerHTML = h ? "OK" : "Cancel";
+}
+
+function cekNama(){
+  let n=document.getElementById("nama4").value;
+  if(n==""){alert("Isi dulu"); return;}
+  alert("Halo "+n);
+}
+
+function pilihMusik(){
+  let r=document.getElementsByName("musik");
+  for(let i of r){
+    if(i.checked){
+      document.getElementById("out5").innerHTML=i.value;
+      return;
+    }
+  }
+  alert("Pilih dulu!");
+}
+
+function cekPassword(){
+  let p1=pass1.value;
+  let p2=pass2.value;
+  out6.innerHTML = (p1==p2) ? "Cocok" : "Tidak sama";
+}
+
+function updateJam(){
+  let d=new Date();
+  jam.innerHTML=d.toLocaleTimeString();
+  tanggal.innerHTML=d.toLocaleDateString('id-ID');
+}
+setInterval(updateJam,1000);
+
+$("#btn8").click(function(){
+  $("#out8").text("jQuery jalan!");
+});
+
+$(".menu-item").click(function(e){
+  e.preventDefault();
+  $(".menu-item").removeClass("aktif");
+  $(this).addClass("aktif");
+  $("#out9").text($(this).text());
+});
+
+$("#dialog-box").dialog({autoOpen:false});
+$("#btn-dialog").click(()=>$("#dialog-box").dialog("open"));
+
+$("#dialog-download").dialog({autoOpen:false});
+$("#btn-download").click(function(){
+  let v=0;
+  $("#dialog-download").dialog("open");
+  $("#progressbar").progressbar({value:0});
+  let t=setInterval(()=>{
+    v+=10;
+    $("#progressbar").progressbar("value",v);
+    $("#persen").text(v+"%");
+    if(v>=100){
+      clearInterval(t);
+      $("#status-download").text("Selesai!");
+    }
+  },300);
+});
+</script>
+
+</body>
+</html>
