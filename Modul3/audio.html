@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <title>Audio Player - Michelle Milanello</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Michelle Milanello">
+    <meta name="nim" content="253307029">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            color: #006064;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #00838f, #00acc1, #26c6da);
+            padding: 45px 30px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 131, 143, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "🎵";
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.1;
+            right: 20px;
+            top: -20px;
+            transform: rotate(15deg);
+        }
+
+        header::after {
+            content: "🎧";
+            position: absolute;
+            font-size: 100px;
+            opacity: 0.1;
+            left: 20px;
+            bottom: -30px;
+            transform: rotate(-10deg);
+        }
+
+        header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 8px;
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        section {
+            display: flex;
+            min-height: 500px;
+        }
+
+        nav {
+            float: left;
+            width: 250px;
+            min-height: 500px;
+            background: linear-gradient(180deg, #ffffff, #e0f2f1);
+            padding: 30px 20px;
+            border-right: 2px solid #26c6da;
+            box-shadow: 4px 0 15px rgba(0, 131, 143, 0.1);
+        }
+
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin-bottom: 12px;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 12px 18px;
+            color: #006064;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            background: rgba(38, 198, 218, 0.1);
+        }
+
+        nav ul li a:hover {
+            background: linear-gradient(135deg, #00838f, #26c6da);
+            color: white;
+            transform: translateX(8px);
+            box-shadow: 0 4px 12px rgba(0, 131, 143, 0.3);
+        }
+
+        nav p.nav-title {
+            font-weight: 700;
+            color: #00838f;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #26c6da;
+            text-align: center;
+        }
+
+        article {
+            float: left;
+            padding: 35px;
+            width: calc(100% - 250px);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(2px);
+            min-height: 500px;
+        }
+
+        article h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #00838f;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #26c6da;
+            display: inline-block;
+        }
+
+        .audio-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #b2ebf2;
+            box-shadow: 0 6px 20px rgba(0, 131, 143, 0.12);
+            transition: all 0.3s ease;
+        }
+
+        .audio-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 131, 143, 0.2);
+            border-color: #26c6da;
+        }
+
+        .audio-card h3 {
+            color: #00838f;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 8px;
+            accent-color: #00838f;
+            border-radius: 30px;
+        }
+
+        /* Custom audio style - Teal theme */
+        audio::-webkit-media-controls-panel {
+            background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+        }
+
+        audio::-webkit-media-controls-play-button {
+            background-color: #00838f;
+            border-radius: 50%;
+        }
+
+        audio::-webkit-media-controls-play-button:hover {
+            background-color: #00acc1;
+            transform: scale(1.05);
+        }
+
+        audio::-webkit-media-controls-timeline {
+            background-color: #80deea;
+            border-radius: 10px;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #006064;
+            border-left: 4px solid #00838f;
+        }
+
+        .info-box strong {
+            color: #00838f;
+        }
+
+        section::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #006064, #00838f, #00acc1);
+            padding: 25px;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Animasi untuk audio card */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .audio-card {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .audio-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .audio-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .audio-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @media (max-width: 768px) {
+
+            nav,
+            article {
+                width: 100%;
+                float: none;
+                min-height: auto;
+            }
+
+            nav {
+                border-right: none;
+                border-bottom: 2px solid #26c6da;
+            }
+
+            nav ul li a {
+                text-align: center;
+            }
+
+            article h1 {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #e0f7fa;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #00838f;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00acc1;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h2>🎧 MICHELLE MILANELLO</h2>
+        <p> come listen to my favorite song's</p>
+    </header>
+
+    <section>
+        <nav>
+            <p class="nav-title">Menu Navigasi</p>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gambar.html">Gambar</a></li>
+                <li><a href="event.html">Event</a></li>
+                <li><a href="audio.html">Audio</a></li>
+                <li><a href="video.html">Video</a></li>
+                <li><a href="svg.html">SVG</a></li>
+                <li><a href="canvas.html">Canvas</a></li>
+                <li><a href="pendaftaran.html">Pendaftaran</a></li>
+            </ul>
+        </nav>
+
+        <article>
+            <h1>🎶 Pemutar Audio HTML5</h1>
+
+            <!-- Audio 1: controls biasa -->
+            <div class="audio-card">
+                <h3>🎵 Audio 1 — Controls Standar</h3>
+                <audio controls>
+                    <source src="aku_milikmu.mp3" type="audio/mpeg">
+                    Browser tidak mendukung pemutar audio.
+                </audio>
+                <div class="info-box">
+                    Menggunakan atribut <strong>controls</strong> — menampilkan tombol play, pause, volume, dan
+                    progress bar.
+                </div>
+            </div>
+
+            <!-- Audio 2: controls + muted -->
+            <div class="audio-card">
+                <h3>🔇 Audio 2 — Controls + Muted (Bisu)</h3>
+                <audio controls muted>
+                    <source src="ten2five.mp3" type="audio/mpeg">
+                    Browser tidak mendukung pemutar audio.
+                </audio>
+                <div class="info-box">
+                    Atribut <strong>muted</strong> membuat audio dimulai dalam kondisi <em>bisu (mute)</em>.
+                    Pengguna bisa mengaktifkan suara secara manual.
+                </div>
+            </div>
+
+            <!-- Audio 3: controls + autoplay + muted -->
+            <div class="audio-card">
+                <h3>▶️ Audio 3 — Autoplay + Muted (Otomatis Bisu)</h3>
+                <audio controls autoplay muted>
+                    <source src="TBH.mp3" type="audio/mpeg">
+                    Browser tidak mendukung pemutar audio.
+                </audio>
+                <div class="info-box">
+                    Atribut <strong>autoplay</strong> membuat audio langsung diputar saat halaman dibuka.
+                    Browser modern memerlukan <strong>muted</strong> agar autoplay bisa berjalan.
+                </div>
+            </div>
+
+            <!-- Kesimpulan -->
+            <div style="background:white; border-radius:20px; padding:25px; border:1px solid #b2ebf2; box-shadow: 0 6px 20px rgba(0,131,143,0.1); margin-top: 15px;">
+                <h3 style="color:#00838f; margin-bottom:15px; display:flex; align-items:center; gap:8px;">
+                    Kesimpulan
+                </h3>
+                <p style="line-height:1.6;">
+                    Elemen <strong>&lt;audio&gt;</strong> HTML5 memungkinkan pemutaran audio langsung di browser tanpa
+                    plugin tambahan.
+                    Atribut <strong>controls</strong> menampilkan antarmuka pemutar. Atribut <strong>autoplay</strong>
+                    memutar audio otomatis saat halaman dibuka (harus dikombinasikan dengan <strong>muted</strong> pada
+                    browser modern).
+                    Atribut <strong>muted</strong> membuat audio dimulai dalam kondisi bisu.
+                </p>
+                <p style="margin-top:15px; color:#00838f; font-weight:700; padding-top:12px; border-top:2px dashed #b2ebf2;">
+                    NIM: 253307029 | 👩Nama: Michelle Milanello
+                </p>
+            </div>
+        </article>
+    </section>
+
+    <footer>
+        <p>🎵 Michelle Milanello (NIM: 253307029) | 2 A 🎵</p>
+    </footer>
+</body>
+
+</html>

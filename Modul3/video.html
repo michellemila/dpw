@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Halaman Video</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="John Doe">
+    <meta name="nim" content="12345">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fff0f5;
+            color: #5a3a4a;
+        }
+
+        header {
+            background: linear-gradient(135deg, #469fb4);
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(244, 114, 182, 0.3);
+        }
+
+        header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+            letter-spacing: 2px;
+        }
+
+        section {
+            display: flex;
+            min-height: 400px;
+        }
+
+        nav {
+            float: left;
+            width: 220px;
+            min-height: 400px;
+            background: linear-gradient(180deg, #469fb4, #469fb4);
+            padding: 25px 20px;
+            border-right: 2px solid #469fb4;
+        }
+
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin-bottom: 10px;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 10px 15px;
+            color: #469fb4
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        nav ul li a:hover {
+            background-color: #469fb4;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        nav p.nav-title {
+            font-weight: 700;
+            color: #469fb44d;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f9a8c9;
+        }
+
+        article {
+            float: left;
+            padding: 30px;
+            width: calc(100% - 220px);
+            background-color: #fff5f9;
+            min-height: 400px;
+        }
+
+        article h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #469fb4;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #f9a8c9;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid #fce4ec;
+            box-shadow: 0 4px 15px rgba(244, 114, 182, 0.15);
+        }
+
+        .video-card h3 {
+            color: #469fb4;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        video {
+            width: 100%;
+            max-width: 560px;
+            border-radius: 10px;
+            border: 3px solid #fce4ec;
+            display: block;
+        }
+
+        .youtube-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            max-width: 560px;
+            border-radius: 10px;
+            border: 3px solid #fce4ec;
+            box-shadow: 0 4px 15px rgba(244, 114, 182, 0.2);
+        }
+
+        .youtube-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 8px;
+        }
+
+        .info-box {
+            background: #fce4ec;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: ##469fb4;
+        }
+
+        section::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #469fb4);
+            padding: 20px;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+
+            nav,
+            article {
+                width: 100%;
+                float: none;
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h2> MICHELLE MILANELLO</h2>
+    </header>
+
+    <section>
+        <nav>
+            <p class="nav-title">Menu</p>
+            <ul>
+                <li><a href="index.html"> Home</a></li>
+                <li><a href="gambar.html"> Gambar</a></li>
+                <li><a href="event.html"> Event</a></li>
+                <li><a href="audio.html"> Audio</a></li>
+                <li><a href="video.html"> Video</a></li>
+                <li><a href="svg.html"> SVG</a></li>
+                <li><a href="canvas.html"> Canvas</a></li>
+                <li><a href="pendaftaran.html"> Pendaftaran</a></li>
+            </ul>
+        </nav>
+
+        <article>
+            <h1>🎬 Pemutar Video HTML5</h1>
+
+            <!-- Video lokal: controls -->
+            <div class="video-card">
+                <h3>🎥 Video Lokal — Controls Standar</h3>
+                <video width="560" height="315" controls>
+                    <source src="upinipin.mp4" type="video/mp4">
+                    Browser tidak mendukung.
+                </video>
+                <div class="info-box">
+                    ℹ️ Atribut <strong>controls</strong> menampilkan tombol kontrol pemutar video.
+                </div>
+            </div>
+
+            <!-- Video lokal: autoplay + muted -->
+            <div class="video-card">
+                <h3>▶️ Video — Autoplay + Muted</h3>
+                <video width="560" height="315" controls autoplay muted>
+                    <source src="sonthesip.mp4" type="video/mp4">
+                    Browser tidak mendukung.
+                </video>
+                <div class="info-box">
+                    ℹ️ Dengan <strong>autoplay</strong> + <strong>muted</strong>, video diputar otomatis
+                    dalam kondisi bisu saat halaman dibuka. Browser modern memerlukan muted agar autoplay bekerja.
+                </div>
+            </div>
+
+            <!-- YouTube embed via iframe -->
+            <div class="video-card">
+                <h3>📺 Video YouTube (Embed via iFrame)</h3>
+                <div class="youtube-wrapper">
+                    <iframe width="420" height="315" src="https://youtu.be/EtFZ_peUbWQ?si=BWY2dZRNVf9oakBh"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="info-box">
+                    ℹ️ Elemen <strong>&lt;iframe&gt;</strong> digunakan untuk menyematkan video dari YouTube
+                    langsung ke halaman web tanpa mengunduhnya.
+                </div>
+            </div>
+
+            <!-- Kesimpulan -->
+            <div style="background:white; border-radius:15px; padding:20px; border:1px solid #fce4ec;">
+                <h3 style="color:#469fb4; margin-bottom:10px;">📝 Kesimpulan</h3>
+                <p>
+                    Elemen <strong>&lt;video&gt;</strong> HTML5 memungkinkan pemutaran video langsung di browser.
+                    Atribut <strong>controls</strong> menampilkan antarmuka kontrol. Atribut <strong>autoplay +
+                        muted</strong>
+                    memungkinkan video berjalan otomatis (browser modern mewajibkan muted untuk autoplay).
+                    Elemen <strong>&lt;iframe&gt;</strong> memungkinkan embed video dari platform luar seperti YouTube.
+                </p>
+                <p style="margin-top:10px; color:#469fb4; font-weight:700;">NIM: 253307005 | Nama: Michelle Milanello / 253307029</p>
+            </div>
+        </article>
+    </section>
+
+    <footer>
+        <p> Footer — Hak Cipta &copy; 2026 Michelle Milanello (NIM: 253307029)</p>
+    </footer>
+</body>
+
+</html>
